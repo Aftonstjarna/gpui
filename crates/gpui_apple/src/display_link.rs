@@ -117,6 +117,10 @@ impl MetalFrameSource {
             self.layer.setDrawableSize(size);
         }
     }
+
+    pub fn is_paused(&self) -> bool {
+        self.link.isPaused()
+    }
 }
 
 impl Drop for MetalFrameSource {
