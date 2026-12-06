@@ -6417,6 +6417,11 @@ impl Window {
                     self.long_press_capture = None;
                 }
             }
+            RecognizedTouchGesture::Pinch(pinch) => {
+                self.mouse_position = pinch.position;
+                cx.propagate_event = true;
+                self.dispatch_mouse_event(&pinch, cx);
+            }
         }
     }
 
